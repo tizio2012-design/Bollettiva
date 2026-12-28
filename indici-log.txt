@@ -1,0 +1,5 @@
+Indici cercati: novembre 2026 | modalita=PROVA
+indici.json e gia a questo mese: calcolo comunque per confronto.
+GME comandi oggetto: ['close', 'getPrices', 'headers', 'initialize', 'session', 'token']
+GME comandi modulo: ['Any', 'DOMAIN', 'GME', 'HOME', 'HTTP_PATH', 'Market', 'PATH', 'PriceType', 'TOKEN_LENGTH', 'TOKEN_OFFSET', 'Timeframe', 'Zone', 'headers', 'logging', 'params', 'requests']
+FERMO, niente aggiornato: 'GME' object has no attribute 'getPrice'
