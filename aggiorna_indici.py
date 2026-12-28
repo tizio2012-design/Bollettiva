@@ -35,19 +35,12 @@ def pun_gme(inizio,fine):
     from datetime import datetime
     righe=dati if isinstance(dati,list) else dati.get("data",[]) if isinstance(dati,dict) else []
     for r in righe:
-        if not isinstance(r,dict): continue
-        prezzo=None; quando=None
-        for k,v in r.items():
-            kl=str(k).lower()
-            if prezzo is None and any(x in kl for x in ("prezzo","price","pun","valore")):
-                try: prezzo=float(str(v).replace(",","."))
-                except: pass
-            if quando is None and any(x in kl for x in ("data","date","ora","time","datetime")):
-                for fmt in ("%Y-%m-%dT%H:%M:%S","%Y-%m-%d %H:%M:%S","%Y-%m-%d %H:%M","%d/%m/%Y %H:%M","%Y%m%d%H"):
-                    try: quando=datetime.strptime(str(v)[:19],fmt); break
-                    except: pass
-        if prezzo is None or quando is None: continue
-        if prezzo>10: prezzo/=1000.0  # euro/MWh -> euro/kWh
+        if not isinstance(r,dict) or "p" not in r or "df" not in r or "h" not in r: continue
+        try:
+            prezzo=float(r["p"])/1000.0
+            quando=datetime.strptime(str(r["df"]),"%Y%m%d").replace(hour=int(r["h"])-1)
+        except Exception:
+            continue
         somme["PUN"].append(prezzo); somme[fascia(quando)].append(prezzo)
     attese=(fine-inizio).days+1
     L(f"GME valori letti={len(somme['PUN'])} giorni mese={attese}")
