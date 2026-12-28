@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-            - name: Installa lettori indici
+      - name: Installa lettori indici
         run: pip install gmewebapi pypdf
       - name: Prova indici mensili
         run: python aggiorna_indici.py
