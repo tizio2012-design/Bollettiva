@@ -18,7 +18,10 @@ def fascia(dt):
     return "PUN_F3"
 def pun_gme(inizio,fine):
     import gmewebapi
-    gme=gmewebapi.GME(); gme.initialize()
+    gme=gmewebapi.GME()
+    L("GME comandi oggetto: "+str([m for m in dir(gme) if not m.startswith("_")]))
+    L("GME comandi modulo: "+str([m for m in dir(gmewebapi) if not m.startswith("_")]))
+    if hasattr(gme,"initialize"): gme.initialize()
     dati=gme.getPrice(int(inizio.strftime("%Y%m%d")),int(fine.strftime("%Y%m%d")))
     L(f"GME risposta tipo={type(dati).__name__} anteprima={str(dati)[:500]}")
     # Formati possibili: lista di dict con data/ora e prezzo, in euro/MWh
