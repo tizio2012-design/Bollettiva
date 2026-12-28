@@ -31,6 +31,7 @@ jobs:
           git config user.name "Bollettiva automatico"
           git config user.email "actions@github.com"
           git add offerte.json
-          git add indici-prova.json indici-log.txt 2>/dev/null || true
+          git add indici-prova.json 2>/dev/null || true
+          git add indici-log.txt 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Offerte aggiornate"
           git push
