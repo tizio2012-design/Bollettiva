@@ -2,4 +2,11 @@ Indici cercati: novembre 2026 | modalita=PROVA
 indici.json e gia a questo mese: calcolo comunque per confronto.
 GME comandi oggetto: ['close', 'getPrices', 'headers', 'initialize', 'session', 'token']
 GME comandi modulo: ['Any', 'DOMAIN', 'GME', 'HOME', 'HTTP_PATH', 'Market', 'PATH', 'PriceType', 'TOKEN_LENGTH', 'TOKEN_OFFSET', 'Timeframe', 'Zone', 'headers', 'logging', 'params', 'requests']
-FERMO, niente aggiornato: 'GME' object has no attribute 'getPrice'
+GME firma getPrices: (start=0, end=0, timeframe='h', market='MGP', zone='PUN', price='PUN') -> typing.Any | None
+GME Market: <class 'gmewebapi.Market'> ('type' object is not iterable)
+GME Zone: <class 'gmewebapi.Zone'> ('type' object is not iterable)
+GME Timeframe: <class 'gmewebapi.Timeframe'> ('type' object is not iterable)
+GME PriceType: <class 'gmewebapi.PriceType'> ('type' object is not iterable)
+GME risposta tipo=list anteprima=[{'df': 20261101, 'h': 1, 'p': 267.07, 'qh': 4}, {'df': 20261101, 'h': 2, 'p': 260.0, 'qh': 8}, {'df': 20261101, 'h': 3, 'p': 247.54, 'qh': 12}, {'df': 20261101, 'h': 4, 'p': 241.95, 'qh': 16}, {'df': 20261101, 'h': 5, 'p': 239.36696, 'qh': 20}, {'df': 20261101, 'h': 6, 'p': 241.75, 'qh': 24}, {'df': 20261101, 'h': 7, 'p': 243.1025, 'qh': 28}, {'df': 20261101, 'h': 8, 'p': 247.84405, 'qh': 32}, {'df': 20261101, 'h': 9, 'p': 248.40876, 'qh': 36}, {'df': 20261101, 'h': 10, 'p': 237.96301, 'qh': 40
+GME valori letti=0 giorni mese=30
+FERMO, niente aggiornato: Dati GME incompleti
