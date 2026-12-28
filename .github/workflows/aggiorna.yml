@@ -16,6 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+            - name: Installa lettori indici
+        run: pip install gmewebapi pypdf
+      - name: Prova indici mensili
+        run: python aggiorna_indici.py
       - name: Scarica offerte ARERA
         run: python aggiorna_offerte.py
       - name: Rigenera classifiche
@@ -24,6 +28,6 @@ jobs:
         run: |
           git config user.name "Bollettiva automatico"
           git config user.email "actions@github.com"
-          git add offerte.json
+          git add offerte.json indici-prova.json indici-log.txt
           git diff --cached --quiet || git commit -m "Offerte aggiornate"
           git push
