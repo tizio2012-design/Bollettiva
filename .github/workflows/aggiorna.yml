@@ -15,10 +15,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Installa lettori indici
+        continue-on-error: true
         run: pip install gmewebapi pypdf
       - name: Prova indici mensili
+        continue-on-error: true
         run: python aggiorna_indici.py
       - name: Scarica offerte ARERA
         run: python aggiorna_offerte.py
