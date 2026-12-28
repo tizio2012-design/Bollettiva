@@ -21,8 +21,14 @@ def pun_gme(inizio,fine):
     gme=gmewebapi.GME()
     L("GME comandi oggetto: "+str([m for m in dir(gme) if not m.startswith("_")]))
     L("GME comandi modulo: "+str([m for m in dir(gmewebapi) if not m.startswith("_")]))
+    import inspect
+    L("GME firma getPrices: "+str(inspect.signature(gme.getPrices)))
+    for nome in ("Market","Zone","Timeframe","PriceType"):
+        cls=getattr(gmewebapi,nome,None)
+        try: L(f"GME {nome}: "+str([(m.name,m.value) for m in cls]))
+        except Exception as e: L(f"GME {nome}: {cls} ({e})")
     if hasattr(gme,"initialize"): gme.initialize()
-    dati=gme.getPrice(int(inizio.strftime("%Y%m%d")),int(fine.strftime("%Y%m%d")))
+    dati=gme.getPrices(int(inizio.strftime("%Y%m%d")),int(fine.strftime("%Y%m%d")))
     L(f"GME risposta tipo={type(dati).__name__} anteprima={str(dati)[:500]}")
     # Formati possibili: lista di dict con data/ora e prezzo, in euro/MWh
     somme={"PUN":[],"PUN_F1":[],"PUN_F2":[],"PUN_F3":[]}
