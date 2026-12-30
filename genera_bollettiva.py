@@ -369,8 +369,8 @@ def main():
         out.append(f"- primo in {titolo}: {V2_PRIMI.get(titolo,'nessuno')}")
     out.append("- confronto primi posti v1: luce variabile monoraria ENGIE Italia spa | Energia VedoChiaro; luce variabile trioraria LUPATOTINA GAS E LUCE SRL | LUCE CASA WEB VARIABILE; gas variabile da confrontare nel file v1")
     _date_file=sorted(set(re.findall(r"(\d{8})", " ".join(p.name for p in OFFERTE.glob("PO_Offerte_*.xml")))))
-    _data_dati=_date_file[-1] if _date_file else OGGI.strftime("%Y%m%d")
-    _data_bella=f"{_data_dati[6:8]}/{_data_dati[4:6]}/{_data_dati[0:4]}" if len(_data_dati)==8 else "data non rilevata"
+    _data_dati=_date_file[-1] if _date_file else ""
+    _data_bella=f"{_data_dati[6:8]}/{_data_dati[4:6]}/{_data_dati[0:4]}" if len(_data_dati)==8 else ""
     dati={"generato":f"dati ARERA {_data_bella}","data_dati":_data_bella,"zona":"filtro per comune scelto sul sito","consumi_default":{"luce_kwh":2700,"gas_smc":1100},
     "indici":{"mese":MESE_INDICI,"fonte":FONTE_INDICI,"PUN":PUN,"PUN_F1":PUN_F1,"PUN_F2":PUN_F2,"PUN_F3":PUN_F3,"PSV":PSV},
     "avviso_variabili":"Offerte variabili luce indice 12 e gas indice 14 considerate riferite a PUN / PSV del mese precedente, salvo diversa indicazione del fornitore. In assenza di specificazioni certe del fornitore nei dati ARERA, questa è una stima trasparente, non il prezzo futuro: prima di attivare, verifica sempre l'offerta ufficiale sul sito del fornitore.",

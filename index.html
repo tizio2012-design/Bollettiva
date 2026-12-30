@@ -321,7 +321,7 @@ const euro=v=>v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionD
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 Promise.all([fetch('offerte.json?v='+Date.now()).then(r=>r.json()),fetch('comuni.json?v='+Date.now()).then(r=>r.json())]).then(([d,c])=>{
  DATI=d;COMUNI=c;
- $('meseIndici').textContent=d.indici.mese;$('punTop').textContent=d.indici.PUN;$('psvTop').textContent=d.indici.PSV;$('indiciTop').title='Fonte: '+(d.indici.fonte||'');$('dataDati').textContent='Dati ARERA del '+(d.data_dati||'')+' · Indici '+(d.indici?d.indici.mese:'');
+ $('meseIndici').textContent=d.indici.mese;$('punTop').textContent=d.indici.PUN;$('psvTop').textContent=d.indici.PSV;$('indiciTop').title='Fonte: '+(d.indici.fonte||'');(()=>{const oggi=new Date();const oggiTxt=String(oggi.getDate()).padStart(2,'0')+'/'+String(oggi.getMonth()+1).padStart(2,'0')+'/'+oggi.getFullYear();const dd=(d.data_dati&&/^\d{2}\/\d{2}\/\d{4}$/.test(d.data_dati))?d.data_dati:'';const verde=dd===oggiTxt;const pallino='<span style="color:'+(verde?'#1a9e4b':'#1565c0')+';font-size:1.15em" title="'+(verde?'Dati aggiornati a oggi':'Data dei dati non ancora rilevata o non di oggi')+'">●</span> ';$('dataDati').innerHTML=pallino+(verde?'Dati ARERA aggiornati a oggi':(dd?'Dati ARERA del '+dd:'Dati ARERA: data in verifica'))+' · Indici '+(d.indici?d.indici.mese:'');})();
  document.querySelectorAll('.punVal').forEach(e=>e.textContent=d.indici.PUN);document.querySelectorAll('.psvVal').forEach(e=>e.textContent=d.indici.PSV);
 }).catch(e=>{$('presentazione').innerHTML='<h2>Dati non caricati</h2><p>Controlla che offerte.json e comuni.json siano nella stessa cartella della pagina.</p>'});
 $('cercaComune').addEventListener('input',e=>{
