@@ -387,6 +387,10 @@ def main():
           "da_verificare":[scheda(o) for o in c["da_verificare"][:80]],
           "totale_calcolabili":len(c["principali"]),"totale_da_verificare":len(c["da_verificare"])})
     dati["dual"]=raccogli_dual(fornitori)
+    _totale=sum(c["totale_calcolabili"]+c["totale_da_verificare"] for c in dati["classifiche"])
+    print(f"CONTROLLO SICUREZZA: cartella offerte={OFFERTE} file XML={[p.name for p in sorted(OFFERTE.glob('*.xml'))]} totale offerte={_totale}")
+    if _totale<100:
+        raise SystemExit("FERMO: troppo poche offerte, offerte.json NON sovrascritto")
     (BASE/"offerte.json").write_text(json.dumps(dati,ensure_ascii=False,indent=1),encoding="utf-8")
     testo_out="\n".join(out)
     (BASE/"classifica-ufficiale-v3.txt").write_text(testo_out,encoding="utf-8")
