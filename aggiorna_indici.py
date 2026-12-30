@@ -50,8 +50,9 @@ def psv_arera(inizio):
     # Comunicato ARERA CMEM: PDF con nome prevedibile, pubblicato i primi giorni del mese dopo
     mese=MESI[inizio.month-1]; anno=inizio.year
     succ=inizio.replace(day=28)+timedelta(days=4); succ=succ.replace(day=1)
-    for giorno in range(1,11):
-        nome=f"{str(succ.year)[2:]}.{succ.month:02d}.{giorno:02d}_Nota_CMEM_vulnerabili_gas_{mese}_{anno}_IT_eng-GB.pdf"
+    for giorno in range(1,16):
+     for suffisso in ("_IT_eng-GB.pdf","_IT.pdf",".pdf","_eng-GB.pdf"):
+        nome=f"{str(succ.year)[2:]}.{succ.month:02d}.{giorno:02d}_Nota_CMEM_vulnerabili_gas_{mese}_{anno}{suffisso}"
         url=f"https://www.arera.it/fileadmin/EN/PRESS/{succ.year}/{nome}"
         try:
             req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
@@ -80,7 +81,7 @@ def main():
     if vecchi.get("mese")==etichetta and not scrivi:
         L("indici.json e gia a questo mese: calcolo comunque per confronto.")
     nuovi={"mese":etichetta,"fonte":"PUN Index GME e gas ARERA CMEM convertito"}
-    nuovi.update(pun_gme(inizio,fine)); nuovi["PSV"]=psv_arera(inizio)
+    nuovi.update(pun_gme(inizio,fine)); L("PUN calcolati: "+json.dumps({k:nuovi[k] for k in ("PUN","PUN_F1","PUN_F2","PUN_F3")})); nuovi["PSV"]=psv_arera(inizio); L(f"PSV calcolato: {nuovi['PSV']}")
     # Controlli di sicurezza: intervallo assoluto e salto massimo 60% vs mese prima
     limiti={"PUN":(0.03,0.60),"PUN_F1":(0.03,0.70),"PUN_F2":(0.03,0.70),"PUN_F3":(0.02,0.60),"PSV":(0.20,2.50)}
     for k,(lo,hi) in limiti.items():
