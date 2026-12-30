@@ -1,6 +1,6 @@
 {
- "generato": "dati ARERA data non rilevata",
- "data_dati": "data non rilevata",
+ "generato": "dati ARERA 30/12/2026",
+ "data_dati": "30/12/2026",
  "zona": "filtro per comune scelto sul sito",
  "consumi_default": {
   "luce_kwh": 2700,
@@ -25,20 +25,6 @@
    "totale_da_verificare": 0
   },
   {
-   "titolo": "LUCE VARIABILE BIORARIA indice 12 - scenario F1 33% / F2+F3 67%",
-   "offerte_pulite": [],
-   "da_verificare": [],
-   "totale_calcolabili": 0,
-   "totale_da_verificare": 0
-  },
-  {
-   "titolo": "LUCE VARIABILE TRIORARIA indice 12 - scenario equilibrato F1 33 F2 33 F3 34",
-   "offerte_pulite": [],
-   "da_verificare": [],
-   "totale_calcolabili": 0,
-   "totale_da_verificare": 0
-  },
-  {
    "titolo": "GAS VARIABILE indice 14",
    "offerte_pulite": [],
    "da_verificare": [],
@@ -47,20 +33,6 @@
   },
   {
    "titolo": "LUCE FISSA MONORARIA",
-   "offerte_pulite": [],
-   "da_verificare": [],
-   "totale_calcolabili": 0,
-   "totale_da_verificare": 0
-  },
-  {
-   "titolo": "LUCE FISSA BIORARIA - scenario F1 33% / F2+F3 67%",
-   "offerte_pulite": [],
-   "da_verificare": [],
-   "totale_calcolabili": 0,
-   "totale_da_verificare": 0
-  },
-  {
-   "titolo": "LUCE FISSA TRIORARIA - scenario equilibrato F1 33 F2 33 F3 34",
    "offerte_pulite": [],
    "da_verificare": [],
    "totale_calcolabili": 0,

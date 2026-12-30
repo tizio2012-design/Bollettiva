@@ -9,4 +9,5 @@ GME Timeframe: <class 'gmewebapi.Timeframe'> ('type' object is not iterable)
 GME PriceType: <class 'gmewebapi.PriceType'> ('type' object is not iterable)
 GME risposta tipo=list anteprima=[{'df': 20261101, 'h': 1, 'p': 267.07, 'qh': 4}, {'df': 20261101, 'h': 2, 'p': 260.0, 'qh': 8}, {'df': 20261101, 'h': 3, 'p': 247.54, 'qh': 12}, {'df': 20261101, 'h': 4, 'p': 241.95, 'qh': 16}, {'df': 20261101, 'h': 5, 'p': 239.36696, 'qh': 20}, {'df': 20261101, 'h': 6, 'p': 241.75, 'qh': 24}, {'df': 20261101, 'h': 7, 'p': 243.1025, 'qh': 28}, {'df': 20261101, 'h': 8, 'p': 247.84405, 'qh': 32}, {'df': 20261101, 'h': 9, 'p': 248.40876, 'qh': 36}, {'df': 20261101, 'h': 10, 'p': 237.96301, 'qh': 40
 GME valori letti=720 giorni mese=30
+PUN calcolati: {"PUN": 0.24885, "PUN_F1": 0.27427, "PUN_F2": 0.25916, "PUN_F3": 0.22505}
 FERMO, niente aggiornato: Comunicato ARERA CMEM non trovato (forse non ancora pubblicato)
