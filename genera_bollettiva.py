@@ -369,18 +369,13 @@ def main():
         out.append(f"- primo in {titolo}: {V2_PRIMI.get(titolo,'nessuno')}")
     out.append("- confronto primi posti v1: luce variabile monoraria ENGIE Italia spa | Energia VedoChiaro; luce variabile trioraria LUPATOTINA GAS E LUCE SRL | LUCE CASA WEB VARIABILE; gas variabile da confrontare nel file v1")
     _date_file=sorted(set(re.findall(r"(\d{8})", " ".join(p.name for p in OFFERTE.glob("PO_Offerte_*.xml")))))
-    _data_dati=_date_file[-1] if _date_file else ""
+    _data_dati=_date_file[-1] if _date_file else OGGI.strftime("%Y%m%d")
     _data_bella=f"{_data_dati[6:8]}/{_data_dati[4:6]}/{_data_dati[0:4]}" if len(_data_dati)==8 else "data non rilevata"
     dati={"generato":f"dati ARERA {_data_bella}","data_dati":_data_bella,"zona":"filtro per comune scelto sul sito","consumi_default":{"luce_kwh":2700,"gas_smc":1100},
     "indici":{"mese":MESE_INDICI,"fonte":FONTE_INDICI,"PUN":PUN,"PUN_F1":PUN_F1,"PUN_F2":PUN_F2,"PUN_F3":PUN_F3,"PSV":PSV},
     "avviso_variabili":"Offerte variabili luce indice 12 e gas indice 14 considerate riferite a PUN / PSV del mese precedente, salvo diversa indicazione del fornitore. In assenza di specificazioni certe del fornitore nei dati ARERA, questa è una stima trasparente, non il prezzo futuro: prima di attivare, verifica sempre l'offerta ufficiale sul sito del fornitore.",
     "classifiche":[]}
-    for c in [x for x in V2_CLASSIFICHE if x["titolo"] in (
-        "LUCE VARIABILE MONORARIA indice 12","GAS VARIABILE indice 14","LUCE FISSA MONORARIA","GAS FISSO",
-        "LUCE FISSA BIORARIA - scenario F1 33% / F2+F3 67%",
-        "LUCE FISSA TRIORARIA - scenario equilibrato F1 33 F2 33 F3 34",
-        "LUCE VARIABILE BIORARIA indice 12 - scenario F1 33% / F2+F3 67%",
-        "LUCE VARIABILE TRIORARIA indice 12 - scenario equilibrato F1 33 F2 33 F3 34")]:
+    for c in [x for x in V2_CLASSIFICHE if x["titolo"] in ("LUCE VARIABILE MONORARIA indice 12","GAS VARIABILE indice 14","LUCE FISSA MONORARIA","GAS FISSO")]:
         def scheda(o,c=c):
             return {"azienda":o["azienda"],"offerta":o["offerta"],"quota_annua":round(o["quota"],4),
             "prezzi":o["prezzi"],"costo_stimato_default":round(c["costo_fn"](o),2),
