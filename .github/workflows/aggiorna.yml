@@ -1,15 +1,13 @@
-name: Aggiorna offerte ARERA
+name: Prova indici mensili
 
 on:
-  schedule:
-    - cron: "30 6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  aggiorna:
+  indici:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,16 +20,11 @@ jobs:
       - name: Prova indici mensili
         continue-on-error: true
         run: python aggiorna_indici.py
-      - name: Scarica offerte ARERA
-        run: python aggiorna_offerte.py
-      - name: Rigenera classifiche
-        run: python genera_bollettiva.py
-      - name: Pubblica dati aggiornati
+      - name: Pubblica registro prova
         run: |
           git config user.name "Bollettiva automatico"
           git config user.email "actions@github.com"
-          git add offerte.json
           git add indici-prova.json 2>/dev/null || true
           git add indici-log.txt 2>/dev/null || true
-          git diff --cached --quiet || git commit -m "Offerte aggiornate"
+          git diff --cached --quiet || git commit -m "Prova indici mensili"
           git push
